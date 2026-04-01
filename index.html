@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bamvia — Conscious Living</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --sage: #7a9e7e;
+      --deep-green: #2d5016;
+      --moss: #4a7c59;
+      --bamboo: #c8a96e;
+      --bark: #5c4033;
+      --white: #fffef9;
+      --text: #2a2a1e;
+      --light-text: #6b6b55;
+      --border: #ddd8c4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      transition: box-shadow 0.3s;
+    }
+
+    header.scrolled { box-shadow: 0 4px 24px rgba(45,80,22,0.08); }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--deep-green);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      display: inline-block;
+      width: 28px; height: 28px;
+      background: var(--moss);
+      border-radius: 50% 50% 50% 0;
+      position: relative;
+    }
+
+    .logo span::after {
+      content: '🎋';
+      position: absolute;
+      font-size: 16px;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+
+    nav { display: flex; gap: 2rem; align-items: center; }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--light-text);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--deep-green); }
+
+    .cart-btn {
+      position: relative;
+      background: var(--deep-green);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cart-btn:hover { background: var(--moss); transform: translateY(-1px); }
+
+    .cart-count {
+      background: var(--bamboo);
+      color: var(--deep-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none;
+    }
+
+    .cart-count.visible { display: flex; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--deep-green);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 5rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -20%;
+      width: 60vw;
+      height: 100vh;
+      background: radial-gradient(ellipse at center, rgba(122,158,126,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(74,124,89,0.12);
+      border: 1px solid rgba(74,124,89,0.25);
+      color: var(--moss);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      color: var(--deep-green);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--light-text);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--deep-green);
+      color: var(--white);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--moss);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45,80,22,0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--deep-green);
+      border: 1.5px solid var(--deep-green);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--deep-green);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-circle {
+      width: min(480px, 44vw);
+      height: min(480px, 44vw);
+      background: linear-gradient(135deg, rgba(122,158,126,0.25), rgba(74,124,89,0.1));
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: min(220px, 20vw);
+      animation: morph 8s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+      33% { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+      66% { border-radius: 55% 45% 60% 40% / 45% 55% 50% 60%; }
+    }
+
+    .floating-leaf {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 4s ease-in-out infinite;
+      opacity: 0.7;
+    }
+
+    .floating-leaf:nth-child(2) { top: 10%; right: 5%; animation-delay: 0.5s; font-size: 1.5rem; }
+    .floating-leaf:nth-child(3) { bottom: 15%; left: 5%; animation-delay: 1.2s; font-size: 1.2rem; }
+    .floating-leaf:nth-child(4) { top: 30%; left: 0%; animation-delay: 2s; font-size: 0.9rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--deep-green);
+      font-weight: 700;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--light-text); margin-top: 2px; }
+
+    /* ── FEATURES BAR ── */
+    .features-bar {
+      background: var(--deep-green);
+      color: var(--white);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .feature-item span:first-child { font-size: 1.1rem; }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      padding: 5rem 5% 3rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--deep-green);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--light-text);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── PRODUCTS GRID ── */
+    .products-section { padding: 0 5% 6rem; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(45,80,22,0.1);
+    }
+
+    .product-image {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: #e8e4dc;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #a09880;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .img-placeholder svg {
+      width: 40px;
+      height: 40px;
+      opacity: 0.45;
+    }
+
+    .img-placeholder span {
+      opacity: 0.6;
+      font-size: 0.72rem;
+    }
+
+    .card-1 .product-image { background: linear-gradient(135deg, #e8ede4, #d4e0cc); }
+    .card-2 .product-image { background: linear-gradient(135deg, #ede8e0, #e0d8cc); }
+    .card-3 .product-image { background: linear-gradient(135deg, #e4ede8, #ccd8d4); }
+    .card-4 .product-image { background: linear-gradient(135deg, #ede4e0, #e0ccc8); }
+    .card-5 .product-image { background: linear-gradient(135deg, #e8e4ed, #d4cce0); }
+    .card-6 .product-image { background: linear-gradient(135deg, #edede4, #dce0cc); }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--moss);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .product-badge.new { background: var(--bamboo); color: var(--bark); }
+
+    .product-info { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+    .product-category {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--deep-green);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--light-text);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--deep-green);
+      font-weight: 700;
+    }
+
+    .product-price small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--light-text);
+      font-family: 'DM Sans', sans-serif;
+      display: block;
+      margin-top: -4px;
+    }
+
+    .add-to-cart {
+      background: var(--deep-green);
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .add-to-cart:hover { background: var(--moss); transform: scale(1.03); }
+    .add-to-cart.added { background: var(--sage); }
+
+    /* ── VALUES SECTION ── */
+    .values-section {
+      background: var(--deep-green);
+      padding: 5rem 5%;
+      color: var(--white);
+    }
+
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .values-text .section-label { color: var(--sage); }
+
+    .values-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--white);
+      line-height: 1.25;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .values-text p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .values-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .value-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: rgba(122,158,126,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-item h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+    .value-item p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 5rem 5%;
+      background: var(--white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+    }
+
+    .stars { color: var(--bamboo); font-size: 0.9rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+
+    .author-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: white;
+      font-weight: 600;
+    }
+
+    .author-name { font-weight: 500; font-size: 0.88rem; color: var(--deep-green); }
+    .author-location { font-size: 0.78rem; color: var(--light-text); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 4rem 5%;
+      background: linear-gradient(135deg, #e8f0e0, #f0ebe0);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--deep-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter p { color: var(--light-text); font-size: 0.95rem; margin-bottom: 1.8rem; }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.8rem;
+      max-width: 460px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-form input:focus { border-color: var(--sage); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a2f0a;
+      color: rgba(255,255,255,0.75);
+      padding: 4rem 5% 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo { color: var(--white); margin-bottom: 1rem; display: inline-flex; }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      opacity: 0.7;
+      max-width: 260px;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.2s;
+    }
+
+    .social-link:hover { background: var(--moss); color: white; }
+
+    .footer-col h5 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--sage); }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .eco-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sage);
+      font-size: 0.82rem;
+    }
+
+    /* ── CART SIDEBAR ── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--white);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.open { transform: translateX(0); }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--deep-green);
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--light-text);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-cart:hover { background: var(--cream); }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--light-text);
+    }
+
+    .cart-empty .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+    .cart-empty p { font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .cart-empty small { font-size: 0.82rem; }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .cart-item-emoji {
+      width: 54px; height: 54px;
+      background: var(--cream);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info { flex: 1; }
+
+    .cart-item-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price { font-size: 0.88rem; color: var(--moss); font-weight: 600; }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      color: var(--text);
+    }
+
+    .qty-btn:hover { background: var(--border); }
+    .qty-num { font-size: 0.88rem; font-weight: 600; min-width: 20px; text-align: center; }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: var(--light-text);
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .remove-item:hover { color: #c0392b; }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .cart-total span:first-child { font-size: 0.9rem; color: var(--light-text); }
+    .cart-total-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--deep-green);
+      font-weight: 700;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--deep-green);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .checkout-btn:hover { background: var(--moss); }
+
+    .cart-eco-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--sage);
+      margin-top: 0.8rem;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--deep-green);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 300;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; text-align: center; }
+      .hero p { margin: 0 auto 2rem; }
+      .hero-actions { justify-content: center; }
+      .hero-circle { width: 280px; height: 280px; font-size: 120px; margin: 2rem auto 0; }
+      .hero-visual { display: none; }
+      .stats { justify-content: center; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--border); padding: 1rem 5%; gap: 1rem; z-index: 99; }
+      .hamburger { display: flex; }
+      .features-bar { gap: 1.5rem; }
+    }
+
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { width: 100%; }
+      .features-bar { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="#" class="logo">
+    <span></span>
+    Bamvia
+  </a>
+  <nav id="main-nav">
+    <a href="#products">Products</a>
+    <a href="#values">Our Story</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#">Blog</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <button class="cart-btn" id="open-cart">
+      🛒 Cart
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 100% Sustainably Sourced</div>
+    <h1>Live <em>greener,</em><br>live better.</h1>
+    <p>Beautifully crafted bamboo products that replace plastic in your everyday life — without sacrificing style or quality.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Collection</a>
+      <a href="#values" class="btn-outline">Our Story</a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Eco-Certified</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Plastic Used</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">🎋</div>
+    <div class="floating-leaf">🌿</div>
+    <div class="floating-leaf">🍃</div>
+    <div class="floating-leaf">🌱</div>
+    <div class="floating-leaf">☘️</div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="feature-item"><span>🚚</span> Free shipping over ₹999</div>
+  <div class="feature-item"><span>♻️</span> Plastic-free packaging</div>
+  <div class="feature-item"><span>🌱</span> 1 tree planted per order</div>
+  <div class="feature-item"><span>💚</span> 30-day easy returns</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <div class="section-label">🎋 Our Collection</div>
+    <h2>Everyday essentials,<br>naturally made.</h2>
+    <p>Every product is crafted from sustainably harvested bamboo, designed to last and made to inspire a greener lifestyle.</p>
+  </div>
+
+  <div class="products-section">
+    <div class="products-grid">
+
+      <!-- Product 1: Bottle -->
+      <div class="product-card card-1">
+        <div class="product-image">
+          <img src="https://www.ippinka.com/wp-content/uploads/2018/10/bamboo-bottle-03.jpg" style="width:100%;height:100%;object-fit:cover;">
+          <div class="product-badge">Best Seller</div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Kitchen</div>
+          <div class="product-name">Bamboo Water Bottle</div>
+          <div class="product-desc">Sleek, insulated bamboo bottle that keeps drinks cold for 24 hrs and hot for 12. Leak-proof, reusable, and stylish.</div>
+          <div class="product-footer">
+            <div class="product-price">₹1,200<small>500ml</small></div>
+            <button class="add-to-cart" data-id="1" data-name="Bamboo Water Bottle" data-price="1200" data-emoji="🍶">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Toothbrush -->
+      <div class="product-card card-2">
+        <div class="product-image">
+          <img src="https://cdn.shopify.com/s/files/1/0286/6413/5812/files/How_To_Compost_Your_Bamboo_Toothbrush_Case_dbf97f71-bd92-4585-96bd-29fd5526a6e0.png?v=1713958305" style="width:100%;height:100%;object-fit:cover;">
+          <div class="product-badge new">Eco Pick</div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Personal Care</div>
+          <div class="product-name">Bamboo Toothbrush</div>
+          <div class="product-desc">Biodegradable handle with BPA-free bristles. Gentle on gums, tough on plaque — and zero plastic guilt.</div>
+          <div class="product-footer">
+            <div class="product-price">₹250<small>Single piece</small></div>
+            <button class="add-to-cart" data-id="2" data-name="Bamboo Toothbrush" data-price="250" data-emoji="🪥">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Basket -->
+      <div class="product-card card-3">
+        <div class="product-image">
+          <img src="https://bambart.com/wp-content/uploads/2021/08/1-105.jpg" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Home & Storage</div>
+          <div class="product-name">Woven Bamboo Basket</div>
+          <div class="product-desc">Handwoven storage basket perfect for laundry, toys or décor. Strong, breathable, and beautifully textured.</div>
+          <div class="product-footer">
+            <div class="product-price">₹350<small>Medium size</small></div>
+            <button class="add-to-cart" data-id="3" data-name="Woven Bamboo Basket" data-price="350" data-emoji="🧺">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Lamp -->
+      <div class="product-card card-4">
+        <div class="product-image">
+          <img src="https://galaxlight.com/wp-content/uploads/2024/12/Bamboo-Wall-Lamp.jpg" style="width:100%;height:100%;object-fit:cover;">
+          <div class="product-badge">New</div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Lighting</div>
+          <div class="product-name">Bamboo Table Lamp</div>
+          <div class="product-desc">A warm, sculptural lamp crafted from natural bamboo cane. Casts a soft, golden glow that transforms any room.</div>
+          <div class="product-footer">
+            <div class="product-price">₹1,800<small>Bulb included</small></div>
+            <button class="add-to-cart" data-id="4" data-name="Bamboo Table Lamp" data-price="1800" data-emoji="🪔">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5: Wall Hanging -->
+      <div class="product-card card-5">
+        <div class="product-image">
+          <img src="https://i.pinimg.com/736x/98/f6/ef/98f6efa805db4bc497910105af315fb4.jpg" style="width:100%;height:100%;object-fit:cover;">
+          <div class="product-badge new">New</div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Wall Decor</div>
+          <div class="product-name">Bamboo Wall Hanging</div>
+          <div class="product-desc">Artisan-crafted wall décor with natural bamboo rods and woven fibre. A statement piece that brings nature indoors.</div>
+          <div class="product-footer">
+            <div class="product-price">₹1,500<small>Ready to hang</small></div>
+            <button class="add-to-cart" data-id="5" data-name="Bamboo Wall Hanging" data-price="1500" data-emoji="🎏">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6: Tray -->
+      <div class="product-card card-6">
+        <div class="product-image">
+          <img src="https://m.media-amazon.com/images/I/61-gzB8qn9L._AC_.jpg" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Kitchen & Dining</div>
+          <div class="product-name">Bamboo Serving Tray</div>
+          <div class="product-desc">A smooth, naturally finished serving tray with cut-out handles. Perfect for breakfast in bed or hosting guests.</div>
+          <div class="product-footer">
+            <div class="product-price">₹200<small>1 piece</small></div>
+            <button class="add-to-cart" data-id="6" data-name="Bamboo Serving Tray" data-price="200" data-emoji="🫙">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALUES SECTION -->
+<section id="values" class="values-section">
+  <div class="values-inner">
+    <div class="values-text">
+      <div class="section-label">Why Bambu</div>
+      <h2>Rooted in purpose,<br>grown with care.</h2>
+      <p>We believe small swaps make big impacts. Bambu was born from a simple idea: the world's strongest, fastest-growing plant can replace the most damaging material ever made.</p>
+    </div>
+    <div class="values-list">
+      <div class="value-item">
+        <div class="value-icon">🌱</div>
+        <div>
+          <h4>Sustainably Harvested</h4>
+          <p>Our bamboo is sourced from certified forests where it regrows within 3–5 years — no replanting needed.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">📦</div>
+        <div>
+          <h4>Zero Plastic Packaging</h4>
+          <p>Every order arrives in 100% compostable or recycled paper packaging. Not a speck of plastic.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🌍</div>
+        <div>
+          <h4>1 Tree, 1 Order</h4>
+          <p>Each purchase funds the planting of one new tree through our partnership with reforestation NGOs.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🤝</div>
+        <div>
+          <h4>Fair Trade Artisans</h4>
+          <p>Our products are handcrafted by skilled artisans paid fair wages in safe working conditions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="section-header" style="padding-top: 0;">
+    <div class="section-label">💬 Reviews</div>
+    <h2>What our community says</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Switched to the bamboo toothbrush set 6 months ago and I'll never go back. Feels premium and I love knowing it won't sit in a landfill for 400 years."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-location">Mumbai, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The serving board is absolutely gorgeous. It's become the centrepiece of every dinner party. Quality is outstanding for the price."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rahul Menon</div>
+          <div class="author-location">Bangalore, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">"Love that my purchase plants a tree. The tumbler is leak-proof and stylish. Packaging was completely plastic free, as promised!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Ananya Bose</div>
+          <div class="author-location">Delhi, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h3>🌿 Join the movement</h3>
+  <p>Get eco-tips, new arrivals and exclusive offers straight to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com" />
+    <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span></span>
+        Bamvia
+      </a>
+      <p>Crafting sustainable everyday products from the world's most renewable resource — bamboo. Because nature always knows best.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="#" class="social-link">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Kitchen & Dining</a></li>
+        <li><a href="#">Personal Care</a></li>
+        <li><a href="#">Home & Decor</a></li>
+        <li><a href="#">Stationery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Bamvia. All rights reserved.</div>
+    <div class="eco-badge">🌿 Carbon neutral shipping on all orders</div>
+    <div>Privacy Policy · Terms of Service</div>
+  </div>
+</footer>
+
+<!-- CART OVERLAY + SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button class="close-cart" id="close-cart">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="empty-icon">🌿</div>
+      <p>Your cart is empty</p>
+      <small>Add some eco-friendly finds!</small>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-price" id="cart-total">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+    <div class="cart-eco-note">🌱 Your order will plant 1 tree</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Cart State ──
+  let cart = [];
+
+  // ── Header scroll effect ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ── Hamburger menu ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('main-nav').classList.toggle('open');
+  });
+
+  // ── Cart open/close ──
+  document.getElementById('open-cart').addEventListener('click', openCart);
+  document.getElementById('close-cart').addEventListener('click', closeCart);
+  document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+  function openCart() {
+    document.getElementById('cart-sidebar').classList.add('open');
+    document.getElementById('cart-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-sidebar').classList.remove('open');
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Add to cart ──
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const id = this.dataset.id;
+      const name = this.dataset.name;
+      const price = parseInt(this.dataset.price);
+      const emoji = this.dataset.emoji;
+
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id, name, price, emoji, qty: 1 });
+      }
+
+      this.textContent = '✓ Added!';
+      this.classList.add('added');
+      setTimeout(() => {
+        this.textContent = '+ Add';
+        this.classList.remove('added');
+      }, 1200);
+
+      updateCartUI();
+      showToast(`${emoji} Added to cart!`);
+    });
+  });
+
+  // ── Update Cart UI ──
+  function updateCartUI() {
+    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+    const countEl = document.getElementById('cart-count');
+    countEl.textContent = totalItems;
+    countEl.classList.toggle('visible', totalItems > 0);
+
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const container = document.getElementById('cart-items');
+    const footer = document.getElementById('cart-footer');
+
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🌿</div><p>Your cart is empty</p><small>Add some eco-friendly finds!</small></div>`;
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'block';
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-emoji" style="font-size:1.4rem;background:#e8e4dc;color:#5c4033;">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeItem('${item.id}')" title="Remove">🗑</button>
+      </div>
+    `).join('');
+
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+  }
+
+  function checkout() {
+    showToast('🎉 Thank you! Redirecting to checkout...');
+    setTimeout(() => {
+      cart = [];
+      updateCartUI();
+      closeCart();
+    }, 1800);
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  // ── Newsletter ──
+  function subscribeNewsletter() {
+    const input = document.querySelector('.newsletter-form input');
+    if (input.value && input.value.includes('@')) {
+      showToast('🌿 Welcome to the Bamvia family!');
+      input.value = '';
+    } else {
+      showToast('Please enter a valid email.');
+    }
+  }
+</script>
+</body>
+</html>
